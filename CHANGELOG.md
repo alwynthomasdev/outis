@@ -4,6 +4,8 @@ All notable changes to Outis are recorded here. The format follows [Keep a Chang
 
 ## [Unreleased]
 
+## [1.1.1] - 2026-12-08
+
 ### Fixed
 
 - The **Copy** button in the Text view now copies the anonymised text. It failed silently before, because the offline guard blocks the browser's clipboard permission; copying now goes through the main process. A notification and a "Copied ✓" label confirm the copy, and an error is shown if it fails.
@@ -39,6 +41,7 @@ First release.
 - VS Code F5 debugging for main process, window and worker.
 - App icon.
 
-[Unreleased]: https://github.com/alwynthomasdev/outis/compare/v1.1.0...HEAD
+[Unreleased]: https://github.com/alwynthomasdev/outis/compare/v1.1.1...HEAD
+[1.1.1]: https://github.com/alwynthomasdev/outis/compare/v1.1.0...v1.1.1
 [1.1.0]: https://github.com/alwynthomasdev/outis/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/alwynthomasdev/outis/releases/tag/v1.0.0
