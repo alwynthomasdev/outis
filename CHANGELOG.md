@@ -4,6 +4,8 @@ All notable changes to Outis are recorded here. The format follows [Keep a Chang
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-08
+
 ### Added
 
 - Open emails in the Text view: `.eml` and Outlook `.msg` files are converted to plain text (From/To/Cc/Date/Subject, attachment names and body), so they can be anonymised like any other text. Encoded headers and bodies are decoded, HTML-only bodies are converted to text, and attachment contents are left out with a warning. The result is saved as `.txt`.
@@ -33,5 +35,6 @@ First release.
 - VS Code F5 debugging for main process, window and worker.
 - App icon.
 
-[Unreleased]: https://github.com/alwynthomasdev/outis/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/alwynthomasdev/outis/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/alwynthomasdev/outis/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/alwynthomasdev/outis/releases/tag/v1.0.0
