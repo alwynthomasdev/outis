@@ -23,6 +23,9 @@ export interface OpenedDataset {
   fields: FieldProfile[]
 }
 
+/** What opening a file on the Files screen gives: a dataset, or an email to open as text. */
+export type OpenedDataResult = OpenedDataset | { emailPath: string }
+
 export interface RunResult {
   output: Dataset
   changes: CellChange[] | JsonChange[]
@@ -52,7 +55,7 @@ export interface AppInfo {
 export interface OutisApi {
   pathForFile(file: File): string
 
-  openDataFile(path?: string): Promise<OpenedDataset | null>
+  openDataFile(path?: string): Promise<OpenedDataResult | null>
   runRecipe(datasetId: string, rules: FieldRule[]): Promise<RunResult>
   cancelRun(): Promise<void>
   onProgress(cb: (p: { done: number; total: number }) => void): () => void
@@ -60,7 +63,8 @@ export interface OutisApi {
   saveRecipe(recipe: Recipe): Promise<string | null>
   loadRecipe(): Promise<Recipe | null>
 
-  openTextFile(path?: string): Promise<{ name: string; text: string } | null>
+  /** Emails (.eml, .msg) come back as plain text; `notes` says what was left out. */
+  openTextFile(path?: string): Promise<{ name: string; text: string; notes?: string[] } | null>
   saveText(text: string, suggestedName: string): Promise<string | null>
   detectText(text: string, options?: Partial<TextOptions>): Promise<Span[]>
   anonymiseText(text: string, spans: Span[], action?: TextOptions['action']): Promise<TextResult>

@@ -58,7 +58,7 @@ For JSON, **Side by side** shows both documents line by line with changes highli
 
 ## Text
 
-1. Paste text, open a file (`.txt`, `.md`, `.log`, `.eml`…), or press **Try a sample**.
+1. Paste text, open or drop a file (`.txt`, `.md`, `.log`, `.eml`, `.msg`…), or press **Try a sample**.
 2. Press **Find PII →**.
 3. Review the highlights on the left:
    - **Click** a highlight to ignore it (it gets struck through). Click again to restore it.
@@ -66,6 +66,27 @@ For JSON, **Side by side** shows both documents line by line with changes highli
    - The tags along the bottom count each type. Click one to ignore or restore all of that type.
 4. The right-hand pane shows the result. **Changes** shows the original with each replacement inline.
 5. **Copy** or **Save as…**.
+
+### Emails
+
+Open an `.eml` file or an Outlook `.msg` file with **Open file or email…** on the Text screen, or drop it there. You can also choose or drop an email on the **Files** screen: Outis switches to the Text screen and opens it there. Outis turns it into plain text:
+
+```
+From: Sarah Jenkins <sarah.jenkins@gmail.com>
+To: Tom Price <tom@acme.co.uk>
+Cc: …
+Date: …
+Subject: …
+Attachments: cv-sarah-jenkins.pdf
+
+Body text…
+```
+
+Encoded headers and bodies (base64, quoted-printable, other character sets) are decoded first. If an email has only an HTML body, Outis converts it to text. People and addresses in the header lines are found in the same way as in the body.
+
+- **Attachments** are listed by name only, because file names often contain names. Their contents are not included, and Outis shows a warning when an email has attachments.
+- **Saving**: the result is plain text, not an email, so **Save as…** suggests `name.anonymised.txt`.
+- Some `.msg` files hold the body only as RTF. Outis can't read those bodies, so it shows the headers and says the body is missing.
 
 **Detection options**: switch the ML model on or off, set its confidence threshold, choose fakes / `[LABELS]` / `****`, and choose which types to look for. Defaults live in Settings.
 

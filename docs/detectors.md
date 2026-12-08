@@ -8,6 +8,8 @@ Free text (and fields set to _Scan as free text_) is checked by three layers. Th
 
 Your library adds two more sources: **custom detectors** (your regexes) and the **Always treat as PII** list.
 
+After merging, **known names** are looked for again: each word of a name found anywhere in the text is also matched, in any letter case, where it is joined to other text by `-`, `_` or `.`. This catches names in file names and handles, such as `cv-sarah-jenkins.pdf` or `SARAH_JENKINS`. A word that stands alone isn't matched this way, so a name like "Will" doesn't flag every "will".
+
 ## Merging
 
 When matches overlap, Outis keeps one, in this order of priority:

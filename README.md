@@ -1,6 +1,6 @@
 # Outis
 
-**Offline desktop tool for removing personal data (PII) from CSV, JSON and free text.**
+**Offline desktop tool for removing personal data (PII) from CSV, JSON, free text and emails.**
 
 Outis runs entirely on your computer. It never connects to the internet: every network request is blocked, and the ML model it uses for names and places ships inside the app.
 
@@ -9,7 +9,7 @@ Outis runs entirely on your computer. It never connects to the internet: every n
 ## What it does
 
 - **CSV and JSON files.** Choose what to do with each column or property path: replace it with a realistic fake, mask it, hash it, redact it, blank it, or scan it as free text. Outis suggests a rule for every field from its name and sample values.
-- **Free text.** Paste or open text. Rules find emails, phone numbers, postcodes, NI and NHS numbers, cards, IBANs, IPs, dates and addresses. A local ML model (BERT NER) finds names, places and organisations. Click a highlight to ignore it, or select text to mark it yourself.
+- **Free text and emails.** Paste or open text, or open an email (`.eml` or Outlook `.msg`). Rules find emails, phone numbers, postcodes, NI and NHS numbers, cards, IBANs, IPs, dates and addresses. A local ML model (BERT NER) finds names, places and organisations. Click a highlight to ignore it, or select text to mark it yourself.
 - **Consistent fakes.** The same input always gives the same fake, across files and sessions. Names are mapped word by word, so `Sarah Jenkins`, `Mrs Jenkins` and `sarah.jenkins@gmail.com` become, for example, `Emily Lewis`, `Mrs Lewis` and `emily.lewis@example.org`.
 - **Safe fake values.** Phone numbers come from Ofcom's drama ranges, emails use reserved domains (`example.com`, `*.example`), NI numbers use the never-issued `QQ` prefix, NHS numbers the `999` test range, and IPs the documentation ranges. Fakes still pass format checks (Luhn, mod-11, mod-97).
 - **Customisable PII library.** Edit the names, towns, streets, email domains and phone formats used for fakes. Add your own regex detectors, and words to always or never treat as PII.

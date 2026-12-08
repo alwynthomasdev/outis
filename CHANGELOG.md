@@ -4,6 +4,13 @@ All notable changes to Outis are recorded here. The format follows [Keep a Chang
 
 ## [Unreleased]
 
+### Added
+
+- Open emails in the Text view: `.eml` and Outlook `.msg` files are converted to plain text (From/To/Cc/Date/Subject, attachment names and body), so they can be anonymised like any other text. Encoded headers and bodies are decoded, HTML-only bodies are converted to text, and attachment contents are left out with a warning. The result is saved as `.txt`.
+- Emails can also be chosen or dropped on the Files screen, which hands them to the Text screen. The Text screen accepts dropped files, and the Home and Text screens say which formats they take.
+- Development builds show "(dev build)" next to the version in the status bar.
+- Names found in a text are also found where they reappear inside file names and handles (`cv-sarah-jenkins.pdf`, `sarah_jenkins`).
+
 ## [1.0.0] - 2026-11-01
 
 First release.

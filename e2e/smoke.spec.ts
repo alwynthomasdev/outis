@@ -92,6 +92,28 @@ test('finds PII in free text', async () => {
   await page.screenshot({ path: 'test-results/text-review.png' })
 })
 
+test('opens an .eml email from the Files screen as plain text', async () => {
+  await page.click('.nav-item:has-text("Files")')
+  await page.click('text=Close file')
+  await mockOpenDialog(join(root, 'samples/email.eml'))
+  await page.click('text=Choose a file…')
+  await expect(page.locator('h1', { hasText: 'Anonymise text' })).toBeVisible()
+  await expect(page.locator('text=Attachments are listed by name only')).toBeVisible()
+  const text = await page.locator('textarea').first().inputValue()
+  expect(text).toContain('From: Sarah Jenkins <sarah.jenkins@gmail.com>')
+  expect(text).toContain('Subject: Change of address – Sarah Jenkins')
+  expect(text).toContain('Attachments: proof-of-address-sarah-jenkins.txt')
+  expect(text).toContain("I've moved from 14 Oak Avenue, Leeds LS6 2AB to 9 Church Lane")
+  expect(text).not.toContain('Sample attachment')
+  await page.click('text=Find PII →')
+  await expect(page.locator('mark', { hasText: 'sarah.jenkins@gmail.com' }).first()).toBeVisible({
+    timeout: 60_000
+  })
+  // The name inside the attachment's file name is found too.
+  await expect(page.locator('mark', { hasText: /^jenkins$/ })).toBeVisible()
+  await page.screenshot({ path: 'test-results/email-review.png' })
+})
+
 test('makes no network requests', async () => {
   const log = await page.evaluate(() => window.outis.networkLog())
   expect(log).toEqual([])

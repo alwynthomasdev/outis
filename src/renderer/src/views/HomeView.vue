@@ -7,12 +7,12 @@ const actions = [
   {
     to: '/data',
     title: 'Anonymise a file',
-    text: 'CSV or JSON. Outis suggests what to replace in each column or property, and you choose.'
+    text: 'CSV, JSON or an email (.eml, .msg). Outis suggests what to replace, and you choose.'
   },
   {
     to: '/text',
     title: 'Anonymise text',
-    text: 'Paste or open text. Rules and a local ML model find names, emails, phone numbers and more.'
+    text: 'Paste text, or open a text file or an email (.eml, .msg). Rules and a local ML model find names, emails, phone numbers and more.'
   },
   {
     to: '/library',

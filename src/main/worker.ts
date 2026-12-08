@@ -9,6 +9,8 @@ import {
   anonymiseText,
   chunkText,
   detectRules,
+  emailToText,
+  knownNameSpans,
   mergeSpans,
   normaliseLibrary,
   normaliseSettings,
@@ -161,10 +163,13 @@ async function detectMany(texts: string[], opts: TextOptions): Promise<Span[][]>
     // The name dictionary fills in for the model when it's off or unavailable.
     const spans = detectRules(text, { library, dictionaryNames: ner === null })
     if (ner) spans.push(...ner[i].filter((s) => s.score >= opts.nerThreshold))
-    return mergeSpans(
+    const found = mergeSpans(
       spans.filter((s) => s.source === 'deny' || enabled.has(s.type)),
       library.allowList
     )
+    // Names found above, repeated inside file names and handles (`cv-sarah-jenkins.pdf`).
+    const repeats = knownNameSpans(text, found).filter((s) => enabled.has(s.type))
+    return repeats.length ? mergeSpans([...found, ...repeats], library.allowList) : found
   })
 }
 
@@ -238,6 +243,8 @@ const handlers: Record<string, Handler> = {
     if (!ds?.output) throw new Error('Nothing to export yet')
     return serialiseDataset(ds.output)
   },
+
+  parseEmail: (p: { name: string; bytes: Uint8Array }) => emailToText(p.name, p.bytes),
 
   detect: async (p: { text: string; options?: Partial<TextOptions> }) => {
     const [spans] = await detectMany([p.text], { ...settings.text, ...(p.options ?? {}) })

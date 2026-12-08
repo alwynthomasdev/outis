@@ -2,7 +2,7 @@
   "name": "outis",
   "productName": "Outis",
   "version": "1.0.0",
-  "description": "Offline desktop tool for anonymising personal data (PII) in CSV, JSON and free text.",
+  "description": "Offline desktop tool for anonymising personal data (PII) in CSV, JSON, free text and emails.",
   "main": "./out/main/index.js",
   "author": {
     "name": "Alwyn Thomas"
@@ -41,6 +41,7 @@
     "@electron-toolkit/eslint-config-ts": "^4.0.0",
     "@electron-toolkit/tsconfig": "^2.0.0",
     "@faker-js/faker": "^10.6.0",
+    "@kenjiuno/msgreader": "^1.29.0",
     "@noble/hashes": "^2.4.0",
     "@playwright/test": "^1.64.1",
     "@types/node": "^24.19.2",
@@ -55,6 +56,7 @@
     "naive-ui": "^2.45.3",
     "papaparse": "^5.7.0",
     "pinia": "^4.1.0",
+    "postal-mime": "^4.2.1",
     "prettier": "^3.9.10",
     "typescript": "^5.9.3",
     "vite": "^8.3.4",

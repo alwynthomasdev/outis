@@ -1,0 +1,48 @@
+From: =?UTF-8?Q?Sarah_Jenkins?= <sarah.jenkins@gmail.com>
+To: support@acme-widgets.co.uk
+Cc: "Tom O'Neill" <tom.oneill@outlook.com>
+Subject: =?UTF-8?B?Q2hhbmdlIG9mIGFkZHJlc3Mg4oCTIFNhcmFoIEplbmtpbnM=?=
+Date: Tue, 1 Dec 2026 09:30:00 +0000
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="outer"
+
+--outer
+Content-Type: multipart/alternative; boundary="alt"
+
+--alt
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+Hello,
+
+Please update my details. I've moved from 14 Oak Avenue, Leeds LS6 2AB to 9=
+ Church Lane, York YO1 7HH.
+My new mobile is 07123 456789. My NI number is AB 12 34 56 C if you need it=
+ for the form.
+
+My husband Tom O'Neill (tom.oneill@outlook.com) will also need his account =
+moved. He works for
+Barclays in Manchester. Our account number is 12345678, sort code 20-00-00.
+
+Thanks,
+Sarah
+--alt
+Content-Type: text/html; charset=utf-8
+Content-Transfer-Encoding: base64
+
+PHA+SGVsbG8sPC9wPjxwPlBsZWFzZSB1cGRhdGUgbXkgZGV0YWlscy4gSSd2ZSBtb3ZlZCBmcm9t
+IDE0IE9hayBBdmVudWUsIExlZWRzIExTNiAyQUIgdG8gOSBDaHVyY2ggTGFuZSwgWW9yayBZTzEg
+N0hILjxicj5NeSBuZXcgbW9iaWxlIGlzIDA3MTIzIDQ1Njc4OS4gTXkgTkkgbnVtYmVyIGlzIEFC
+IDEyIDM0IDU2IEMgaWYgeW91IG5lZWQgaXQgZm9yIHRoZSBmb3JtLjwvcD48cD5NeSBodXNiYW5k
+IFRvbSBPJ05laWxsICh0b20ub25laWxsQG91dGxvb2suY29tKSB3aWxsIGFsc28gbmVlZCBoaXMg
+YWNjb3VudCBtb3ZlZC4gSGUgd29ya3MgZm9yPGJyPkJhcmNsYXlzIGluIE1hbmNoZXN0ZXIuIE91
+ciBhY2NvdW50IG51bWJlciBpcyAxMjM0NTY3OCwgc29ydCBjb2RlIDIwLTAwLTAwLjwvcD48cD5U
+aGFua3MsPGJyPlNhcmFoPC9wPg==
+--alt--
+--outer
+Content-Type: text/plain; name="proof-of-address-sarah-jenkins.txt"
+Content-Disposition: attachment; filename="proof-of-address-sarah-jenkins.txt"
+Content-Transfer-Encoding: base64
+
+U2FtcGxlIGF0dGFjaG1lbnQ6IFNhcmFoIEplbmtpbnMsIDE0IE9hayBBdmVudWUsIExlZWRzCg==
+--outer--

@@ -121,7 +121,9 @@ onMounted(() => app.init())
             </n-tooltip>
             <span class="muted">{{ nerLabel }}</span>
             <span class="spacer" />
-            <span class="muted">v{{ app.info?.version }}</span>
+            <span class="muted"
+              >v{{ app.info?.version }}{{ app.info?.dev ? ' (dev build)' : '' }}</span
+            >
           </footer>
         </div>
       </n-dialog-provider>

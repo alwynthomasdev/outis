@@ -3,6 +3,7 @@ import { readFileSync, statSync, writeFileSync } from 'node:fs'
 import { basename, extname } from 'node:path'
 import {
   defaultLibrary,
+  isEmailFile,
   normaliseLibrary,
   type FieldRule,
   type Library,
@@ -11,7 +12,7 @@ import {
   type Span,
   type TextOptions
 } from '../core'
-import type { AppInfo, NerStatus, OpenedDataset, RunResult } from '../shared/api'
+import type { AppInfo, NerStatus, OpenedDataResult, OpenedDataset, RunResult } from '../shared/api'
 import { blockedLog } from './offline'
 import { loadLibrary, loadSettings, saveLibrary, saveSettings } from './store'
 import type { WorkerClient } from './worker-client'
@@ -19,11 +20,20 @@ import type { WorkerClient } from './worker-client'
 const LARGE_FILE = 200 * 1024 * 1024
 
 const DATA_FILTERS: FileFilter[] = [
-  { name: 'Data files', extensions: ['csv', 'tsv', 'json', 'jsonl', 'ndjson'] },
+  {
+    name: 'Data files and emails',
+    extensions: ['csv', 'tsv', 'json', 'jsonl', 'ndjson', 'eml', 'msg']
+  },
+  { name: 'Emails', extensions: ['eml', 'msg'] },
   { name: 'All files', extensions: ['*'] }
 ]
 const TEXT_FILTERS: FileFilter[] = [
-  { name: 'Text files', extensions: ['txt', 'md', 'log', 'eml', 'csv', 'json'] },
+  { name: 'Text and email files', extensions: ['txt', 'md', 'log', 'csv', 'json', 'eml', 'msg'] },
+  { name: 'Emails', extensions: ['eml', 'msg'] },
+  { name: 'All files', extensions: ['*'] }
+]
+const TEXT_SAVE_FILTERS: FileFilter[] = [
+  { name: 'Text files', extensions: ['txt'] },
   { name: 'All files', extensions: ['*'] }
 ]
 const JSON_FILTERS: FileFilter[] = [{ name: 'JSON', extensions: ['json'] }]
@@ -63,9 +73,11 @@ export function registerIpc(worker: WorkerClient, info: AppInfo): void {
 
   // ---- data files -----------------------------------------------------------
 
-  ipcMain.handle('data:open', async (_e, givenPath?: string): Promise<OpenedDataset | null> => {
-    const path = givenPath ?? (await pickFile(DATA_FILTERS, 'Open a CSV or JSON file'))
+  ipcMain.handle('data:open', async (_e, givenPath?: string): Promise<OpenedDataResult | null> => {
+    const path = givenPath ?? (await pickFile(DATA_FILTERS, 'Open a CSV, JSON or email file'))
     if (!path) return null
+    // Emails are anonymised as text: the window switches to the Text screen and opens it there.
+    if (isEmailFile(path)) return { emailPath: path }
     const size = statSync(path).size
     if (size > LARGE_FILE) {
       const w = win()
@@ -133,13 +145,25 @@ export function registerIpc(worker: WorkerClient, info: AppInfo): void {
   // ---- text -------------------------------------------------------------------
 
   ipcMain.handle('text:open', async (_e, givenPath?: string) => {
-    const path = givenPath ?? (await pickFile(TEXT_FILTERS, 'Open a text file'))
+    const path = givenPath ?? (await pickFile(TEXT_FILTERS, 'Open a text or email file'))
     if (!path) return null
-    return { name: basename(path), text: readFileSync(path, 'utf8') }
+    const name = basename(path)
+    if (isEmailFile(name)) {
+      // Emails are parsed in the worker and come back as plain text (headers, attachment names, body).
+      const email = await worker.request<{ text: string; notes: string[] }>('parseEmail', {
+        name,
+        bytes: readFileSync(path)
+      })
+      return { name, text: email.text, notes: email.notes }
+    }
+    return { name, text: readFileSync(path, 'utf8') }
   })
 
   ipcMain.handle('text:save', (_e, text: string, name: string) => {
     const ext = extname(name) || '.txt'
+    // An anonymised email is plain text, not a valid .eml/.msg, so save it as .txt.
+    if (isEmailFile(name))
+      return saveFile(`${basename(name, ext)}.anonymised.txt`, TEXT_SAVE_FILTERS, text)
     return saveFile(`${basename(name, ext)}.anonymised${ext}`, TEXT_FILTERS, text)
   })
 

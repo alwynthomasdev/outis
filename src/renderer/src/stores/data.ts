@@ -2,6 +2,7 @@ import { defineStore } from 'pinia'
 import { computed, ref, shallowRef } from 'vue'
 import type { FieldRule, Recipe } from '@core/types'
 import type { OpenedDataset, RunResult } from '@shared/api'
+import { router } from '../router'
 
 /** State for the "Anonymise a file" screen. Kept in a store so it survives switching screens. */
 export const useDataStore = defineStore('data', () => {
@@ -78,6 +79,10 @@ export const useDataStore = defineStore('data', () => {
   async function open(path?: string): Promise<boolean> {
     const d = await window.outis.openDataFile(path)
     if (!d) return false
+    if ('emailPath' in d) {
+      await router.push({ path: '/text', query: { open: d.emailPath } })
+      return false
+    }
     setDataset(d)
     return true
   }

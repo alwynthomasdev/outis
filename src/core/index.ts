@@ -10,6 +10,7 @@ export * from './engine'
 export * from './suggest'
 export * from './library'
 export * from './ner'
+export * from './email'
 export { randomKey } from './hash'
 
 import { randomKey } from './hash'

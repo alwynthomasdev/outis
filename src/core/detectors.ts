@@ -322,6 +322,75 @@ export function detectRules(text: string, opts: RuleOptions): Span[] {
   return spans
 }
 
+const NAME_TYPES = new Set<PiiType>(['PERSON', 'FIRST_NAME', 'LAST_NAME'])
+const NAME_TITLES = new Set([
+  'mr',
+  'mrs',
+  'ms',
+  'miss',
+  'mx',
+  'dr',
+  'prof',
+  'sir',
+  'dame',
+  'lady',
+  'lord'
+])
+
+/**
+ * Finds the words of names already detected in a text where they reappear inside
+ * hyphen-, underscore- or dot-joined tokens, such as file names (`cv-sarah-jenkins.pdf`)
+ * and handles (`sarah_jenkins`), which the other detectors miss. Plain words elsewhere are
+ * left alone, so a name like "Will" does not flag every "will".
+ */
+export function knownNameSpans(text: string, spans: Span[]): Span[] {
+  const words = new Map<string, PiiType>()
+  for (const s of spans) {
+    if (!NAME_TYPES.has(s.type)) continue
+    const parts = (s.text.match(/\p{L}[\p{L}'’]*/gu) ?? []).filter(
+      (p) => p.length >= 3 && !NAME_TITLES.has(p.toLowerCase())
+    )
+    parts.forEach((p, i) => {
+      const type: PiiType =
+        s.type !== 'PERSON' ? s.type : i === parts.length - 1 && i > 0 ? 'LAST_NAME' : 'FIRST_NAME'
+      const key = p.toLowerCase()
+      if (!words.has(key)) words.set(key, type)
+    })
+  }
+  if (words.size === 0) return []
+  const re = new RegExp(
+    `(?<!\\p{L})(?:${[...words.keys()]
+      .map(escapeRe)
+      .sort((a, b) => b.length - a.length)
+      .join('|')})(?!\\p{L})`,
+    'giu'
+  )
+  const out: Span[] = []
+  let m: RegExpExecArray | null
+  while ((m = re.exec(text))) {
+    const before = text[m.index - 1] ?? ''
+    const after = text[m.index + m[0].length] ?? ''
+    const joined = /[-_.]/
+    // A dot before the word is usually the end of a sentence, so only count it when
+    // the token also continues with a joiner or letter (e.g. `j.smith`).
+    const joinedBefore =
+      /[-_]/.test(before) || (before === '.' && /[\p{L}\d]/u.test(text[m.index - 2] ?? ''))
+    const joinedAfter =
+      joined.test(after) && /[\p{L}\d]/u.test(text[m.index + m[0].length + 1] ?? '')
+    if (!joinedBefore && !joinedAfter) continue
+    out.push({
+      start: m.index,
+      end: m.index + m[0].length,
+      type: words.get(m[0].toLowerCase())!,
+      text: m[0],
+      score: 0.6,
+      source: 'dictionary',
+      detector: 'known-name'
+    })
+  }
+  return out
+}
+
 const SOURCE_RANK: Record<Span['source'], number> = {
   user: 0,
   deny: 1,

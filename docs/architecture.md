@@ -28,6 +28,7 @@ Outis is an Electron app with three processes:
 - `text.ts`: applies spans to a text and records where each replacement sits in both versions (used by the diff views).
 - `ner.ts`: turns the model's word pieces into spans. The model returns no character offsets, so pieces are located in order. It also splits long text into chunks under the model's 512-token limit.
 - `paths.ts`, `formats.ts`: JSON path walking and pattern matching; CSV/JSON parse and serialise.
+- `email.ts`: turns `.eml` files (parsed with `postal-mime`) and Outlook `.msg` files (parsed with `@kenjiuno/msgreader`) into plain text: headers, attachment names and body. HTML-only bodies are converted to text without a DOM. Both parsers work on bytes in memory; the main process reads the file and the worker parses it.
 - `engine.ts`: runs rules over a table or JSON document in three passes: names, then other fields, then free-text scans.
 - `suggest.ts`: field profiling and rule suggestions.
 

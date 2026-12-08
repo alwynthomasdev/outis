@@ -18,7 +18,10 @@ import {
 import type { PiiType, Span, TextOptions, TextResult } from '@core/types'
 import HighlightedText, { type Mark } from '../components/HighlightedText.vue'
 import { label, typeColor, typeOptions } from '../lib/pii'
+import { useRoute, useRouter } from 'vue-router'
 import { useAppStore } from '../stores/app'
+
+const router = useRouter()
 
 const SAMPLE = `Hi team,
 
@@ -195,14 +198,15 @@ const typeCounts = computed(() => {
   return [...m.entries()].sort((a, b) => b[1].total - a[1].total)
 })
 
-async function openFile(): Promise<void> {
-  const f = await guard(() => window.outis.openTextFile())
+async function openFile(path?: string): Promise<void> {
+  const f = await guard(() => window.outis.openTextFile(path))
   if (!f) return
   text.value = f.text
   fileName.value = f.name
   mode.value = 'edit'
   result.value = null
   spans.value = []
+  for (const note of f.notes ?? []) message.warning(note, { duration: 8000 })
 }
 
 async function copyOutput(): Promise<void> {
@@ -216,6 +220,23 @@ async function saveOutput(): Promise<void> {
   const saved = await guard(() => window.outis.saveText(result.value!.output, fileName.value))
   if (saved) message.success(`Saved ${saved}`)
 }
+
+function onDrop(e: DragEvent): void {
+  const file = e.dataTransfer?.files?.[0]
+  if (file) void openFile(window.outis.pathForFile(file))
+}
+
+// The Files screen sends emails here as ?open=<path>.
+const route = useRoute()
+watch(
+  () => route.query.open,
+  (p) => {
+    if (typeof p !== 'string' || !p) return
+    void router.replace({ path: '/text' })
+    void openFile(p)
+  },
+  { immediate: true }
+)
 
 function loadSample(): void {
   text.value = SAMPLE
@@ -241,13 +262,16 @@ watch(
 </script>
 
 <template>
-  <div class="page text-page">
+  <div class="page text-page" @dragover.prevent @drop.prevent="onDrop">
     <div class="toolbar">
       <div>
         <h1 class="page-title">Anonymise text</h1>
+        <div class="muted small">
+          Paste text, or open (or drop) a text file or an email: .eml, .msg
+        </div>
       </div>
       <span class="spacer" />
-      <n-button quaternary @click="openFile">Open file…</n-button>
+      <n-button quaternary @click="openFile()">Open file or email…</n-button>
       <n-button quaternary @click="loadSample">Try a sample</n-button>
       <n-popover trigger="click" placement="bottom-end" :width="360">
         <template #trigger>

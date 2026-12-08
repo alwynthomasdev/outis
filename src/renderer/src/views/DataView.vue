@@ -106,7 +106,9 @@ const progressPct = computed(() =>
     <!-- 1. Nothing open -->
     <template v-if="!ds">
       <h1 class="page-title">Anonymise a file</h1>
-      <p class="page-sub">CSV, TSV, JSON or JSON Lines. The original file is never changed.</p>
+      <p class="page-sub">
+        CSV, TSV, JSON or JSON Lines, or an email (.eml, .msg). The original file is never changed.
+      </p>
       <div
         class="drop"
         :class="{ dragging }"
