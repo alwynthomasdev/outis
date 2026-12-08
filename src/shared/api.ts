@@ -66,6 +66,8 @@ export interface OutisApi {
   /** Emails (.eml, .msg) come back as plain text; `notes` says what was left out. */
   openTextFile(path?: string): Promise<{ name: string; text: string; notes?: string[] } | null>
   saveText(text: string, suggestedName: string): Promise<string | null>
+  /** Put text on the system clipboard. */
+  copyText(text: string): Promise<void>
   detectText(text: string, options?: Partial<TextOptions>): Promise<Span[]>
   anonymiseText(text: string, spans: Span[], action?: TextOptions['action']): Promise<TextResult>
 

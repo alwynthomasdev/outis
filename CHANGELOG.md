@@ -4,6 +4,10 @@ All notable changes to Outis are recorded here. The format follows [Keep a Chang
 
 ## [Unreleased]
 
+### Fixed
+
+- The **Copy** button in the Text view now copies the anonymised text. It failed silently before, because the offline guard blocks the browser's clipboard permission; copying now goes through the main process. A notification and a "Copied ✓" label confirm the copy, and an error is shown if it fails.
+
 ## [1.1.0] - 2026-12-08
 
 ### Added

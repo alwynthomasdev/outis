@@ -209,10 +209,21 @@ async function openFile(path?: string): Promise<void> {
   for (const note of f.notes ?? []) message.warning(note, { duration: 8000 })
 }
 
+const copied = ref(false)
+let copiedTimer: ReturnType<typeof setTimeout> | null = null
 async function copyOutput(): Promise<void> {
   if (!result.value) return
-  await navigator.clipboard.writeText(result.value.output)
-  message.success('Copied')
+  const output = result.value.output
+  try {
+    await window.outis.copyText(output)
+  } catch {
+    message.error('Could not copy to the clipboard')
+    return
+  }
+  copied.value = true
+  if (copiedTimer) clearTimeout(copiedTimer)
+  copiedTimer = setTimeout(() => (copied.value = false), 2000)
+  message.success(`Copied ${output.length.toLocaleString()} characters to the clipboard`)
 }
 
 async function saveOutput(): Promise<void> {
@@ -372,7 +383,9 @@ watch(
             <n-radio-button value="inline">Changes</n-radio-button>
           </n-radio-group>
           <span class="spacer" />
-          <n-button size="small" :disabled="!result" @click="copyOutput">Copy</n-button>
+          <n-button size="small" :disabled="!result" @click="copyOutput">{{
+            copied ? 'Copied ✓' : 'Copy'
+          }}</n-button>
           <n-button size="small" :disabled="!result" @click="saveOutput">Save as…</n-button>
         </div>
         <div class="pane-body">

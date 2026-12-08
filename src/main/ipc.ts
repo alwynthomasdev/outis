@@ -1,4 +1,4 @@
-import { BrowserWindow, dialog, ipcMain, type FileFilter } from 'electron'
+import { BrowserWindow, clipboard, dialog, ipcMain, type FileFilter } from 'electron'
 import { readFileSync, statSync, writeFileSync } from 'node:fs'
 import { basename, extname } from 'node:path'
 import {
@@ -166,6 +166,10 @@ export function registerIpc(worker: WorkerClient, info: AppInfo): void {
       return saveFile(`${basename(name, ext)}.anonymised.txt`, TEXT_SAVE_FILTERS, text)
     return saveFile(`${basename(name, ext)}.anonymised${ext}`, TEXT_FILTERS, text)
   })
+
+  // The renderer's navigator.clipboard needs a permission the offline guard denies,
+  // so copying goes through the main process.
+  ipcMain.handle('text:copy', (_e, text: string) => clipboard.writeText(text))
 
   ipcMain.handle('text:detect', (_e, text: string, options?: Partial<TextOptions>) =>
     worker.request<Span[]>('detect', { text, options })

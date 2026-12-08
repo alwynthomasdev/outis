@@ -65,7 +65,7 @@ For JSON, **Side by side** shows both documents line by line with changes highli
    - **Select** any text to mark it as PII. Pick a type, then **Mark as PII**. _All occurrences_ marks every copy of the same text.
    - The tags along the bottom count each type. Click one to ignore or restore all of that type.
 4. The right-hand pane shows the result. **Changes** shows the original with each replacement inline.
-5. **Copy** or **Save as…**.
+5. **Copy** (puts the anonymised text on the clipboard; a notification confirms it) or **Save as…**.
 
 ### Emails
 

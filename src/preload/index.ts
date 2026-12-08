@@ -23,6 +23,7 @@ const api: OutisApi = {
 
   openTextFile: (path) => invoke('text:open', path),
   saveText: (text, name) => invoke('text:save', text, name),
+  copyText: (text) => invoke('text:copy', text),
   detectText: (text, options) => invoke('text:detect', text, options),
   anonymiseText: (text, spans, action) => invoke('text:anonymise', text, spans, action),
 
