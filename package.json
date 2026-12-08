@@ -1,7 +1,7 @@
 {
   "name": "outis",
   "productName": "Outis",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Offline desktop tool for anonymising personal data (PII) in CSV, JSON, free text and emails.",
   "main": "./out/main/index.js",
   "author": {
